@@ -3,6 +3,43 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #fc0140;
+  --secondary: #020922;
+  --tertiary: #fef4f8;
+}
+
+@layer components {
+  .primary-text{
+    color: var(--primary);
+  }
+  .primary{
+    background-color: var(--primary);
+    color: white;
+  }
+  .special{
+    color: var(--primary)
+  }
+  .info-card{
+    @apply rounded-2xl py-20 max-md:py-10 px-20 max-lg:px-5 my-5 mx-auto w-4xl max-md:w-9/10 max-lg:w-3xl text-center;
+  }
+  .info-card2{
+    @apply rounded-2xl py-20 max-md:py-10 px-20 max-lg:px-5 my-5 mx-auto w-4xl max-md:w-9/10 max-lg:w-3xl;
+  }
+  .card{
+    @apply bg-white rounded-lg shadow p-5 max-md:p-4;
+  }
+  .active-nav:hover{
+    @apply bg-[#fef4f8];
+  }
+}
+
+@layer base{
+  a:hover{
+    opacity: 0.8;
+  }
+  body{
+    box-sizing: content-box;
+  }
 }
 
 @theme inline {
@@ -23,4 +60,36 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  /* overflow-y: scroll; */
+  /* scrollbar-width:none;
+  scrollbar-color: #888 #f1f1f1; */
+}
+
+.custom-table th {
+  background-color: var(--tertiary);
+  color: var(--secondary);
+  text-align: left;
+  font-weight: bold;
+}
+
+.custom-table th, 
+.custom-table td {
+  padding: 12px 15px; 
+  border-bottom: 1px solid #dddddd;
+}
+
+.custom-table tbody tr:nth-of-type(even) {
+  background-color: var(--tertiary);
+}
+
+.custom-table tbody tr:hover {
+  background-color: var(--tertiary);
 }
