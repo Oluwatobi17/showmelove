@@ -3,7 +3,7 @@ import { BiMoneyWithdraw } from "react-icons/bi";
 import { IoIosLogOut } from "react-icons/io";
 import { VscAccount } from "react-icons/vsc";
 
-export default function SideNav({ active:string }){
+export default function SideNav(){
     return <>
         {/* <div className="flex justify-end items-end w-1/5 my-1 mb-15">
             <RxHamburgerMenu className="primary-text pt-1 text-3xl cursor-pointer" />

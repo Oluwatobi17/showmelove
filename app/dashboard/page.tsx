@@ -6,7 +6,7 @@ export default function Dashboard(){
     return <>
         <DasbhboardNav />
 
-        <SideNav active="dashboard" />
+        <SideNav />
 
         <DashboardBody />
     </>
