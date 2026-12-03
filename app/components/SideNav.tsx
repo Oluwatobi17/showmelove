@@ -16,19 +16,19 @@ export default function SideNav({ active:string }){
                 <p className="primary-text ml-3 max-md:hidden">Dashboard</p>
             </a>
 
-            <a href="/withdraw" className="flex items-center mb-2 px-5 py-3 max-md:px-0 rounded-lg hover:bg-[#fef4f8] hover:opacity-100">
+            <a href="/dashboard/withdraw" className="flex items-center mb-2 px-5 py-3 max-md:px-0 rounded-lg hover:bg-[#fef4f8] hover:opacity-100">
                 <BiMoneyWithdraw className="primary-text text-lg max-md:w-full" />
 
                 <p className="primary-text ml-3 max-md:hidden">Withdraw</p>
             </a>
 
-            <a href="/profile" className="flex items-center mb-2 px-5 py-3 max-md:px-0 rounded-lg hover:bg-[#fef4f8] hover:opacity-100">
+            <a href="/dashboard/profile" className="flex items-center mb-2 px-5 py-3 max-md:px-0 rounded-lg hover:bg-[#fef4f8] hover:opacity-100">
                 <VscAccount className="primary-text text-lg max-md:w-full" />
 
                 <p className="primary-text ml-3 max-md:hidden">Profile</p>
             </a>
 
-            <a href="/logout" className="flex items-center mb-2 px-5 py-3 max-md:px-0 rounded-lg hover:bg-[#fef4f8] hover:opacity-100">
+            <a href="/dashboard/logout" className="flex items-center mb-2 px-5 py-3 max-md:px-0 rounded-lg hover:bg-[#fef4f8] hover:opacity-100">
                 <IoIosLogOut className="text-gray-500 text-lg max-md:w-full" />
 
                 <p className="text-gray-500 ml-3 max-md:hidden">Logout</p>
