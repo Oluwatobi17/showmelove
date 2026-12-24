@@ -31,6 +31,13 @@
   .active-nav:hover{
     @apply bg-[#fef4f8];
   }
+  .active{
+    @apply bg-[#fef4f8];
+  }
+  .bg-greyE5 {
+    opacity: 1;
+    background-color: rgb(229 229 229 / 1);
+  }
 }
 
 @layer base{
@@ -60,6 +67,20 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid rgba(0, 0, 0, 0.15);
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  background: transparent;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .custom-table {
@@ -92,4 +113,98 @@ body {
 
 .custom-table tbody tr:hover {
   background-color: var(--tertiary);
+}
+
+.info-banner {
+  position: fixed;
+  z-index: 9999;
+  bottom: 10px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #e6f1ff; /* Light red background */
+  border: 1px solid #020922;    /* Subtle red border */
+  border-left: 5px solid #020922; /* Thick warning line */
+  border-radius: 6px;
+  padding: 16px;
+  margin: 15px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.info-icon {
+  color: #020922; /* Matching dark red icon */
+  flex-shrink: 0;
+}
+
+.info-message {
+  color: #020922; /* Readable dark red text for accessibility */
+  font-size: 0.95rem;
+  line-height: 1.5;
+  z-index: 999;
+}
+
+.error-banner {
+  position: fixed;
+  z-index: 999;
+  bottom: 10px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #fdf2f2; /* Light red background */
+  border: 1px solid #f8b4b4;    /* Subtle red border */
+  border-left: 5px solid #e02424; /* Thick warning line */
+  border-radius: 6px;
+  padding: 16px;
+  margin: 15px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.error-icon {
+  color: #e02424; /* Matching dark red icon */
+  flex-shrink: 0;
+}
+
+.error-message {
+  color: #9b1c1c; /* Readable dark red text for accessibility */
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.error_close{
+  color: #9b1c1c;
+}
+
+.info_close{
+  color: #020922;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* Subtle hover effect for the button */
+.error_close:hover {
+  background-color: #fbd5d5;
+}
+
+.info_close:hover {
+  background-color: #cae3ff;
+}
+
+/* Fade-out State */
+.fade-out {
+  opacity: 0;
+  transition: transform 0.3s ease-in-out;
+  animation: hide-scroll .3s backwards;
 }

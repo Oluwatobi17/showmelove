@@ -1,27 +1,77 @@
-// import Image from "next/image"
-import { Suspense } from 'react';
+'use client';
+
+import { Suspense, useEffect, useState } from 'react';
 import { UserNav } from "../components/UserNav";
 import CreatorDetails from '../components/CreatorDetails';
 import SupportForm from '../components/SupportForm';
+import PaymentPanel from '../components/PaymentPanel';
+import ThankYou from '../components/ThankYou';
+import axios from 'axios';
+import { apiUrl } from '../api';
 
-// import type { Metadata } from "next";
-
-// export const metadata: Metadata = {
-//         title: "Login | Show Me Love",
-//         description: "See how much love and support you have gotten so far",
-//         };
-
-export default async function Username({params}:{
+export default function Username({params}:{
     params: Promise<{username: string}>;
 }){
+    const [creatorDetails, setCreatorDetails] = useState();
+    const [creatorSupporters, setCreatorSupporters] = useState();
+    const [hideThankYou, setHideThankYou] = useState(true);
+    const [showPaymentPanel, setShowPaymentPanel] = useState(false);
+
+    useEffect(()=>{
+        RetrieveCreatorDetails();
+
+        RetrieveCreatorsSupporters();
+    }, []);
+
+    const RetrieveCreatorDetails = async () =>{
+        const creator = (await params).username;
+
+        try {
+            const res = await axios.get(`${apiUrl}/api/get-user/${creator}`);
+            
+            if(res.status==201 || res.status==200){
+                setCreatorDetails(res.data);
+            }
+        } catch (error: unknown) {
+            console.log(error);
+        }
+    }
+
+    const RetrieveCreatorsSupporters = async () =>{
+        const creator = (await params).username;
+
+        try {
+            const res = await axios.get(`${apiUrl}/api/lovers-transactions/public/${creator}`);
+            
+            if(res.status==201 || res.status==200){
+                setCreatorSupporters(res.data);
+            }
+        } catch (error: unknown) {
+            console.log(error);
+        }
+    }
+
+    if(creatorDetails==null) return <p>Loading...</p>
 
     return <Suspense fallback={<p>Loading user...</p>}>
-        <UserNav params={params}/>
+        {showPaymentPanel && <PaymentPanel showThankYou={()=>{
+            setHideThankYou(false);
+            setShowPaymentPanel(false);
+            }}
+            closePaymentPanel={()=>setShowPaymentPanel(false)}
+            />}
+
+        {hideThankYou==false && <ThankYou onClose={()=>{
+            setHideThankYou(true);
+            window.location.reload();
+            }}/>}
+
+        <UserNav user={creatorDetails} supporters={creatorSupporters?.length}/>
 
         <div className='flex max-md:flex-col justify-evenly mx-auto my-5'>
-            <CreatorDetails />
+            <CreatorDetails user={creatorDetails} supporters={creatorSupporters} />
 
-            <SupportForm />
+            <SupportForm user={creatorDetails} showPaymentPanel={()=>setShowPaymentPanel(true)}/>
         </div>
 
         <div className='flex max-md:flex-col justify-between max-md:items-center mx-10 my-5 text-sm text-gray-500'>

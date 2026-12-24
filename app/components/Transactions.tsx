@@ -1,16 +1,30 @@
 import { PiMoneyWavyDuotone } from "react-icons/pi";
 import { GiMoneyStack } from "react-icons/gi";
+import { type ReactNode } from "react";
 
-export default function Transaction(){
+export default function Transaction({data}:ReactNode){
+    const d = new Date(data?.date || null);
+    
+    let color = "text-green-500";
+    let status = "Completed";
+    if(data?.status=='P'){
+        status = "Pending";
+        color = "text-yellow-400";
+    }else if(data?.status=='F'){
+        status = "Failed";
+        color = "text-gray-600";
+    }
+
     return <tr className="p-5 my-10 max-lg:text-xs">
         <td>
             <GiMoneyStack className="text-lg" />
         </td>
         <td className="flex flex-col justify-start items-start">
-            <span>Nov 24, 2026</span>
-            <span className="text-xs text-gray-500">10:09 AM</span>
+            <span className="text-sm">{d.toLocaleDateString()}</span>
+            <span className="text-xs text-gray-500">{d.toLocaleTimeString()}</span>
         </td>
-        <td className="uppercase text-green-500 text-xs">Completed</td>
-        <td className="text-green-500">+$17</td>
+        <td className="text-xs">{data?.benefactor}</td>
+        <td className={"uppercase text-xs " + color}>{status}</td>
+        <td className={"text-xs " + color}>+${data?.amount}</td>
     </tr>
 }

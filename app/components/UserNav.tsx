@@ -1,9 +1,13 @@
 import { FaRegCircleUser } from "react-icons/fa6";
+import type { ReactNode } from "react";
 
-export async function UserNav({params}:{
-    params: Promise<{username: string}>;
+export function UserNav({user, supporters}:{
+    user: ReactNode;
+    supporters: int;
 }){
     function toTitleCase(str:string) {
+        if(typeof(str)!=='string') return;
+        
         return str
             .toLowerCase()
             .split(' ')
@@ -11,7 +15,7 @@ export async function UserNav({params}:{
             .join(' ');
     }
 
-    const username = (await params).username;
+    const username = user?.username;
     const link = "/"+username;
 
     return <nav className="sticky top-0 shadow z-10 bg-[#fef4f8] px-7 max-md:px-5 py-2 flex justify-between items-center">
@@ -20,7 +24,7 @@ export async function UserNav({params}:{
 
             <div>
                 <h5 className="font-semibold text-lg max-md:text-sm">{toTitleCase(username)}</h5>    
-                <p className="text-gray-500 text-sm mt-0">7,832 supporters</p>
+                <p className="text-gray-500 text-sm mt-0">{supporters} supporters</p>
             </div>    
         </a>
 
