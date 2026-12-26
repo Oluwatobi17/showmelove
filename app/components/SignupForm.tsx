@@ -40,11 +40,14 @@ export default function SignupForm(){
                 router.push("/login");
             }
         } catch (error: unknown) {
-            if (axios.isAxiosError(error)) {
-                // console.log(error.response?.data ?? error.message);
+            if (error?.response?.data?.username) {
+                setMessage({type:"error", msg:error?.response?.data?.username});
+            } else if (error?.response?.data?.password) {
+                setMessage({type:"error", msg:error?.response?.data?.password});
+            }else if (error?.response?.data?.email) {
+                setMessage({type:"error", msg:error?.response?.data?.email});
+            }else {
                 setMessage({type:"error", msg:"Error creating your account. Kindly try again"});
-            } else {
-                console.error(error);
             }
             // setMessage({type:"error", msg:"Chosen password must match confirm password"});
             setIsLoading(false);

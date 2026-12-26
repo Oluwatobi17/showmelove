@@ -68,6 +68,7 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
         popup.newTransaction({
         key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
         email: emailRef?.current?.value,
+        // currency: 'USD',
         amount: Math.round((+creatorDetails?.amount) * 100), // Convert NGN to kobo
         metadata: {
             custom_fields: [creatorDetails],

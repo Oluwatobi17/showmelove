@@ -38,7 +38,7 @@ export default function TransactionHistory(){
     return <>
         {message.msg!="" && <MessageInfo type={message.type} message={message.msg} onClose={()=>setMessage({type:"",msg:""})} />}
                 
-        <div className="card min-w-6/9 max-lg:mx-2 max-md:mx-1">
+        <div className="card min-w-6/9 max-lg:mx-2 max-md:mx-1 overflow-x-scroll">
             <h2 className="text-3xl font-bold mb-2 max-lg:text-2xl max-md:texl-xl">Transaction History</h2>
 
             <table className="custom-table">
@@ -52,10 +52,15 @@ export default function TransactionHistory(){
                     </tr>
                 </thead>
                 
+                {transactions?.length>0 &&
                 <tbody>
                     {transactions?.map((transaction:TransactionItem) => <Transaction key={transaction?.id} data={transaction} />)}
                 </tbody>
+                }
             </table>
+
+            {transactions?.length==0 && <p className="text-center my-3">No transaction history</p>}
+            
         </div>
     </>
 }

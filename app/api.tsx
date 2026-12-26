@@ -1,8 +1,8 @@
 import axios, { type AxiosInstance, type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { ACCESS_TOKEN } from "./constants";
 
-// export const apiUrl = "http://127.0.0.1:8000";
-export const apiUrl = "https://showmelove-backend.vercel.app";
+export const apiUrl = "http://127.0.0.1:8000";
+// export const apiUrl = "https://showmelove-backend.vercel.app";
 
 const api: AxiosInstance = axios.create({
   baseURL: apiUrl,

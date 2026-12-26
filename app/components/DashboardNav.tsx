@@ -4,7 +4,7 @@ import { FaRegCircleUser } from "react-icons/fa6";
 import { type ReactNode } from "react";
 
 export default function DasbhboardNav({data}:ReactNode){
-    return <nav className="sticky top-0 shadow z-10 bg-[#fef4f8] px-5 py-2 max-md:px-3 flex justify-between items-center">
+    return <nav className="sticky top-0 shadow z-5 bg-[#fef4f8] px-5 py-2 max-md:px-3 flex justify-between items-center">
         <a href="/" className="hover:opacity-100">
             <Image src={ShowLove} width={200} className="max-md:w-[140px]" height={50} alt="Show me love" />
         </a>

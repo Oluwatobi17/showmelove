@@ -1,10 +1,18 @@
 import { FaRegCircleUser } from "react-icons/fa6";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ACCESS_TOKEN } from "../constants";
 
 export function UserNav({user, supporters}:{
     user: ReactNode;
     supporters: int;
 }){
+    const [loggedInUser, setLoggedInUser] = useState("");
+
+    useEffect(()=>{
+        const loggedUser = localStorage.getItem(ACCESS_TOKEN) || "";
+        setLoggedInUser(loggedUser);
+    },[]);
+
     function toTitleCase(str:string) {
         if(typeof(str)!=='string') return;
         
@@ -28,8 +36,16 @@ export function UserNav({user, supporters}:{
             </div>    
         </a>
 
-        <div className="flex items-center cursor-pointer">
-            <a href="/login" className="text-semibold text-sm">Login</a>
-        </div>
+        {loggedInUser=="" && 
+            <div className="flex items-center cursor-pointer">
+                <a href="/login" className="text-semibold text-sm">Login</a>
+            </div>
+        }
+
+        {loggedInUser!="" && 
+            <div className="flex items-center cursor-pointer">
+                <a href="/dashboard" className="text-semibold text-sm">Dashboard</a>
+            </div>
+        }
     </nav>
 }
