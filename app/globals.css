@@ -20,10 +20,10 @@
     color: var(--primary)
   }
   .info-card{
-    @apply rounded-2xl py-20 max-md:py-10 px-20 max-lg:px-5 my-5 mx-auto w-4xl max-md:w-9/10 max-lg:w-3xl text-center;
+    @apply rounded-2xl py-5 max-md:py-10 px-20 max-lg:px-5 my-5 mx-auto w-4xl max-md:w-9/10 max-lg:w-3xl text-center;
   }
   .info-card2{
-    @apply rounded-2xl py-20 max-md:py-10 px-20 max-lg:px-5 my-5 mx-auto w-4xl max-md:w-9/10 max-lg:w-3xl;
+    @apply rounded-2xl py-5 max-md:py-10 px-20 max-lg:px-5 my-5 mx-auto w-4xl max-md:w-9/10 max-lg:w-3xl;
   }
   .card{
     @apply bg-white rounded-lg shadow p-5 max-md:p-4;

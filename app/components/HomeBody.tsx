@@ -1,6 +1,8 @@
 import Image from "next/image"
 import { CiCircleCheck } from "react-icons/ci";
 import ShowingLove from '../../public/Show Me Love Creator Support Banner.png';
+import ShowingLove2 from '../../public/showmelove_design.png';
+import ShowingLove3 from '../../public/showmelove_design2.png';
 
 export default function HomeBody(){
     return <div className="bg-[#fef4f8]">
@@ -11,9 +13,11 @@ export default function HomeBody(){
                 Give your audience an easy way to show you love!
             </h1>
 
-            <p className="text-gray-800 mt-5 text-xl max-md:text-sm max-md:mt-2">Show Me Love a Coffee makes supporting fun and easy. In just a couple of taps, your fans can make the payment (buy you a coffee) and leave a message.</p>
+            <p className="text-gray-800 mt-5 text-xl max-md:text-sm max-md:mt-2">
+                Show Me Love a Coffee makes supporting fun and easy. In just a couple of taps, 
+                your fans can support and show you love and leave appreciation message.</p>
         
-            <Image className="w-full" src={ShowingLove} alt="Showing Love" />
+            <Image className="w-full" src={ShowingLove2} alt="Showing Love" />
         </div>
 
         <div className="info-card">
@@ -24,10 +28,11 @@ export default function HomeBody(){
             </h1>
 
             <p className="text-gray-800 mt-5 text-xl max-md:text-sm max-md:mt-2">
-                Show Me Love a Coffee makes it easy to publish free and exclusive content. Try different formats such as audio, and make it members-only to drive more memberships.
+                Show Me Love makes it easy for your lovers, fans and supporters to show you love and support in their own way. 
+                Create an account, share your link and start getting supports doing what you love to do best.    
             </p>
         
-            <Image className="w-full" src={ShowingLove} alt="Showing Love" />
+            <Image className="w-full" src={ShowingLove3} alt="Showing Love" />
         </div>
 
         <div className="info-card2">
@@ -59,7 +64,8 @@ export default function HomeBody(){
                 <div className="min-h-25 flex flex-shrink-0 justify-start items-start max-md:border-b border-b-slate-100">
                     {/* <CiCircleCheck className="w-2/5 h-10 mx-0 items-start"/> */}
                     
-                    <p>You get paid instantly to your bank account. No more 30-day delays.</p>
+                    <p>You get paid instantly once the support payment is completed. No more hours of delays.</p>
+                    {/* <p>You get paid instantly to your bank account. No more 30-day delays.</p> */}
                 </div>
             </div>
         </div>
