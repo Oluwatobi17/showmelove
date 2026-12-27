@@ -15,6 +15,8 @@ export default function Transaction({data}:ReactNode){
         color = "text-gray-600";
     }
 
+    const AddComma = (number:number) => number.toLocaleString('en-US');
+
     return <tr className="p-5 my-10 max-lg:text-xs">
         <td>
             <GiMoneyStack className="text-lg" />
@@ -25,6 +27,6 @@ export default function Transaction({data}:ReactNode){
         </td>
         <td className="text-xs">{data?.benefactor}</td>
         <td className={"uppercase text-xs " + color}>{status}</td>
-        <td className={"text-xs " + color}>+${data?.amount}</td>
+        <td className={"text-xs " + color}>+{data?.currency=='USD'?'$':'₦'}{AddComma(+data?.amount)}</td>
     </tr>
 }

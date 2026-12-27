@@ -7,6 +7,7 @@ import { FaRegCopy } from "react-icons/fa6";
 import axios from "axios";
 import { useEffect, useState, useRef } from "react";
 import { apiUrl } from "../api";
+import MessageInfo from "./MessageInfo";
 
 interface CurrencyType{
     min_amount: number;
@@ -21,6 +22,7 @@ interface CurrencyType{
 
 export default function PaymentPanel({ showThankYou, closePaymentPanel }: { showThankYou: () => void; closePaymentPanel:()=>void }){
     const api_key = process.env.NEXT_PUBLIC_NOWPAYMENT_API_KEY;
+    const [message, setMessage] = useState({type:"error", msg:""});
     const [paymentSelected, setPaymentSelected] = useState('Card');
     const [creatorDetails, setCreatorDetails] = useState();
     const [cryptoCurrencies, setCryptoCurrencies] = useState([]);
@@ -29,14 +31,33 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
     const [IsLoadingCurrencies, setIsLoadingCurrencies] = useState(false);
     const [copySwitch, setCopySwitch] = useState(false);
     const [cryptoStage, setCryptoStage] = useState(1);
+    const [minCryptoAmount, setMinCryptoAmount] = useState(10.2);
     const cryptoCurrencyRef = useRef<HTMLInputElement>(null);
     const emailRef = useRef<HTMLInputElement>(null);
 
+    const GetMinCryptoCurrency = async () =>{
+        if(cryptoCurrencyRef?.current?.value==false) return;
+
+        try {
+            const res = await axios.get(`https://api.nowpayments.io/v1/min-amount?currency_from=${cryptoCurrencyRef?.current.value}&currency_to=usdttrc20&fiat_equivalent=usd&is_fixed_rate=False&is_fee_paid_by_user=True`,{
+                headers: {
+                    "x-api-key": api_key
+                }
+            })
+            
+            if(res?.data?.fiat_equivalent) setMinCryptoAmount((+res?.data?.fiat_equivalent + 0.01).toFixed(2));
+        } catch (error) {
+            console.log(error);
+        } 
+    }
+
     const handlePaymentSelection = async (selected:string) =>{
         setPaymentSelected(selected);
+        GetMinCryptoCurrency();
 
         if(selected=='Crypto' && cryptoCurrencies.length==0){
             setIsLoadingCurrencies(true);
+            GetMinCryptoCurrency();
             try{
                 
                 const res = await axios.get('https://api.nowpayments.io/v1/currencies?fixed_rate=true',{
@@ -61,32 +82,45 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
 
     const handlePaystackPayment = async () => {
         setIsLoading(true);
-        
-        const PaystackPop = (await import('@paystack/inline-js')).default;
-        const popup = new PaystackPop();
 
-        popup.newTransaction({
-        key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
-        email: emailRef?.current?.value,
-        // currency: 'USD',
-        amount: Math.round((+creatorDetails?.amount) * 100), // Convert NGN to kobo
-        metadata: {
-            custom_fields: [creatorDetails],
-        },
-        onSuccess: (transaction) => {
-            // console.log(transaction.reference);
-            setIsLoading(false);
-            showThankYou();
+        try {
+            const res = await axios.get(`https://api.frankfurter.dev/v2/rate/usd/ngn`)
+            
+            if(res.status==200 || res.status==201){
+                const exchange_rate = res?.data?.rate;
 
-            setTimeout(()=>{
-                window.location.reload();
-            }, 3000);
-        },
-        onCancel: () => {
-            // console.log('Payment popup closed');
+                const PaystackPop = (await import('@paystack/inline-js')).default;
+                const popup = new PaystackPop();
+
+                popup.newTransaction({
+                key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
+                email: emailRef?.current?.value,
+                // currency: 'USD',
+                amount: Math.round((+creatorDetails?.amount) *exchange_rate* 100), // Convert NGN to kobo
+                metadata: {
+                    custom_fields: [{...creatorDetails, 'amount':(+creatorDetails?.amount)*exchange_rate}],
+                },
+                onSuccess: (transaction) => {
+                    // console.log(transaction.reference);
+                    setIsLoading(false);
+                    showThankYou();
+
+                    setTimeout(()=>{
+                        window.location.reload();
+                    }, 3000);
+                },
+                onCancel: () => {
+                    // console.log('Payment popup closed');
+                    setIsLoading(false);
+                },
+                });
+            }
+        } catch (error) {
             setIsLoading(false);
-        },
-        });
+            // console.log({...error});
+            return;
+            // setShowError(true);
+        } 
     };
 
     const handleMakePayment = async () =>{
@@ -101,6 +135,11 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
             }
 
             if(cryptoStage==1){
+                if(datas.price_amount<minCryptoAmount){
+                    setMessage({type:"error", msg:"Minimum for this currency is $"+ minCryptoAmount});
+                    return;
+                }
+
                 setIsLoading(true);
 
                 try {
@@ -116,7 +155,14 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
                     setIsLoading(false);
                 } catch (error) {
                     setIsLoading(false);
-                    console.log(error);
+                    // console.log({...error});
+                    let msg = error?.response?.data?.message;
+                    if(msg=="amountTo is too small"){
+                        GetMinCryptoCurrency();
+                        msg = "Minimum for this currency is $"+ minCryptoAmount;
+                    }
+                    
+                    if(msg!=undefined) setMessage({type:"error", msg:msg});
                     // setShowError(true);
                 } 
             }else{
@@ -148,8 +194,11 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
     }
 
     return <div className="tw-modal-scroll-container fixed inset-0 z-10 w-screen overflow-y-auto">
-        <div className="modal-content-wrapper w-full flex justify-center items-center overflow-y-auto min-h-full xs:items-end">
-            <div className="tw-modal-content relative m-auto my-5 tw-active-modal xs:my-0 xs:w-full">
+        <div onClick={closePaymentPanel} className="relative bg-gray-900 opacity-10 z-11 w-full h-screen top-0 left-0"></div>
+        {message.msg!="" && <MessageInfo type={message.type} message={message.msg} onClose={()=>setMessage({type:"",msg:""})} />}
+                
+        <div className="absolute top-[10%] modal-content-wrapper z-12 w-full flex justify-center items-center overflow-y-auto xs:items-end">
+            <div className="min-h-full tw-modal-content relative m-auto my-5 tw-active-modal xs:my-0 xs:w-full">
                 <div className="w-122.5 max-md:w-90 bg-white rounded-3xl mt-5 xs:w-full xs:pt-8 xs:rounded-b-none xs:mt-20 p-8 px-6 xs:p-4 transition duration-500 max-md:border-1 max-md:border-gray-100 max-md:shadow">
                     <div className="flex justify-end">
                         <IoCloseOutline onClick={closePaymentPanel} className="cursor-pointer"/>
@@ -181,20 +230,30 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
                     {paymentSelected=='Card' &&
                         <div className="transition duraction-500">
                             <input ref={emailRef} placeholder="Enter your email" className="w-full border-1 my-3 border-gray-200 p-3 rounded-sm outline-none"/>
+
+                            <p className="text-xs text-[#fc0140] text-center">Kindly note that you will be charged in NGN</p>
                         </div>
                     }
 
                     {paymentSelected=='Crypto' &&
                         <div className="transition duraction-500">
-                            {IsLoadingCurrencies?"Loading...":(<select ref={cryptoCurrencyRef} className="w-full border-1 border-gray-200 p-3 my-3 rounded-sm outline-none">
-                                {/* <option value="usdttrc20">USDT TRC20</option>
-                                <option value="usdterc20">USDT ERC20</option>
-                                <option value="btc">BTC</option> */}
+                            {IsLoadingCurrencies?"Loading...":(
+                            <>
+                                <select onChange={GetMinCryptoCurrency} ref={cryptoCurrencyRef} className="w-full border-1 border-gray-200 p-3 my-3 mb-1 rounded-sm outline-none">
+                                    {/* <option value="usdttrc20">USDT TRC20</option>
+                                    <option value="usdterc20">USDT ERC20</option>
+                                    <option value="btc">BTC</option> */}
 
-                                {cryptoCurrencies.map((currency:CurrencyType) =>
-                                    (<option key={currency.currency} value={currency.currency}>{currency.currency.toUpperCase()}</option>)
-                                )}
-                            </select>)}
+                                    {cryptoCurrencies.map((currency:CurrencyType) =>
+                                        (<option key={currency.currency} value={currency.currency}>{currency.currency.toUpperCase()}</option>)
+                                    )}
+                                </select>
+                                
+                                {(+creatorDetails?.amount) < minCryptoAmount &&
+                                    <p className="text-red-500 text-xs">Minimum: ${minCryptoAmount}</p>
+                                }
+                            </>
+                        )}
                         </div>
                     }
 

@@ -6,6 +6,7 @@ import CreatorDetails from '../components/CreatorDetails';
 import SupportForm from '../components/SupportForm';
 import PaymentPanel from '../components/PaymentPanel';
 import ThankYou from '../components/ThankYou';
+import Loading from '../components/Loading';
 import axios from 'axios';
 import { apiUrl } from '../api';
 
@@ -51,9 +52,9 @@ export default function Username({params}:{
         }
     }
 
-    if(creatorDetails==null) return <p>Loading...</p>
+    if(creatorDetails==null) return <Loading />
 
-    return <Suspense fallback={<p>Loading user...</p>}>
+    return <Suspense fallback={<Loading />}>
         {showPaymentPanel && <PaymentPanel showThankYou={()=>{
             setHideThankYou(false);
             setShowPaymentPanel(false);
