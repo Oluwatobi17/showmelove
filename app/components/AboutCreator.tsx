@@ -51,7 +51,7 @@ export default function AboutCreator({data}:{data:CreatorDetailsType | undefined
             <h1 className="text-3xl max-md:text-lg font-bold text-center">About You</h1>
 
             <form onSubmit={handleUpdateAboutMe}>
-                <textarea ref={aboutRef} placeholder="Let people know what you do..." defaultValue={data?.about_you} className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" rows={4} />
+                <textarea ref={aboutRef} placeholder="Let people know what you do..." defaultValue={data?.about_you} className="text-black my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" rows={4} />
             
                 <input type="submit" disabled={IsLoading} value={IsLoading?"Updating...":"Update About You"} className="my-2 w-full bg-[#fc0140] text-white cursor-pointer py-3 hover:opacity-80 text-sm px-3 rounded-lg"/>
             </form>

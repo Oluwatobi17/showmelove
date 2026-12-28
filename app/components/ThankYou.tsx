@@ -38,7 +38,7 @@ export default function ThankYou({ onClose }: { onClose: () => void }){
                     
                     <Image className="mx-auto w-20 h-auto" src={Success2} alt="Successful Payment" />
                     
-                    <h3 className="text-center my-4">Thank you for supporting <span className="font-bold">
+                    <h3 className="text-black text-center my-4">Thank you for supporting <span className="font-bold">
                         {toTitleCase(creatorDetails?.creator || "")}
                         </span></h3>
 

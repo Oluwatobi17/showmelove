@@ -9,7 +9,7 @@ export default function HomeBody(){
         <div className="info-card">
             <h5 className="uppercase text-sm font-semibold text-gray-400 mb-5">Support</h5>
 
-            <h1 className="text-5xl max-lg:text-3xl max-md:text-lg font-bold">
+            <h1 className="text-black text-5xl max-lg:text-3xl max-md:text-lg font-bold">
                 Give your audience an easy way to show you love!
             </h1>
 
@@ -23,7 +23,7 @@ export default function HomeBody(){
         <div className="info-card">
             <h5 className="uppercase text-sm font-semibold text-gray-400 mb-5">Post, Audio, Email</h5>
 
-            <h1 className="text-5xl max-lg:text-3xl max-md:text-lg font-bold">
+            <h1 className="text-black text-5xl max-lg:text-3xl max-md:text-lg font-bold">
                 Publish your best work
             </h1>
 
@@ -38,11 +38,11 @@ export default function HomeBody(){
         <div className="info-card2">
             {/* <h5 className="uppercase text-sm font-semibold text-gray-400 mb-5">Post, Audio, Email</h5> */}
 
-            <h1 className="text-5xl max-lg:text-3xl max-md:text-lg font-bold mb-10 text-center">
+            <h1 className="text-black text-5xl max-lg:text-3xl max-md:text-lg font-bold mb-10 text-center">
                 Designed for creators, <span className="text-gray-600 block">not for businesses.</span>
             </h1>
 
-            <div className="grid grid-cols-2 gap-x-5 gap-y-5 max-md:grid-cols-1">
+            <div className="text-black grid grid-cols-2 gap-x-5 gap-y-5 max-md:grid-cols-1">
                 <div className="min-h-25 flex flex-shrink-0 justify-start items-start max-md:border-b border-b-slate-100">
                     {/* <CiCircleCheck className="w-2/5 h-10 mx-0 items-start"/> */}
                     

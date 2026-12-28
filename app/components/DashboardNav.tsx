@@ -19,9 +19,9 @@ export default function DasbhboardNav({data}:{data:UserType | undefined}){
         </a>
 
         <div className="flex items-center cursor-pointer">
-            <FaRegCircleUser className="text-3xl max-md:text-2xl mr-2" />
+            <FaRegCircleUser className="text-black text-3xl max-md:text-2xl mr-2" />
 
-            <p className="font-semibold max-md:text-sm">{data?.username}</p>
+            <p className="text-black font-semibold max-md:text-sm">{data?.username}</p>
         </div>
     </nav>
 }

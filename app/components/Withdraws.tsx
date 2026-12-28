@@ -30,7 +30,7 @@ export default function Withdraws({data}:{data:TransactionItem}){
         return str.slice(0, maxLength) + "...";
     }
 
-    return <tr className="p-5 my-10 max-lg:text-xs">
+    return <tr className="dark:hover:text-black p-5 my-10 max-lg:text-xs">
         <td className="flex flex-col justify-start items-start">
             <span className="text-sm">{d.toLocaleDateString()}</span>
             <span className="text-xs text-gray-500">{d.toLocaleTimeString()}</span>

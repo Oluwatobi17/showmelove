@@ -75,7 +75,7 @@ export default function ProfileForm({data}:{data:CreatorType | undefined}){
         <div className="mx-auto my-5 w-3/9 max-md:relative max-md:left-8 max-md:w-6/9 max-lg:w-5/9">
             <h1 className="text-3xl max-md:text-lg font-bold text-center">Your Profile</h1>
 
-            <form onSubmit={handleUpdatePassword}>
+            <form onSubmit={handleUpdatePassword} className="text-black">
                 <input type="email" placeholder="Email" disabled={true} defaultValue={data?.email} className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]"/>
                 
                 <input type="text" placeholder="Username" disabled={true} defaultValue={data?.username} className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]"/>

@@ -35,7 +35,7 @@ export default function DashboardBody({data}:{data:UserType | undefined}){
         }
     }
 
-    return <div className="sticky mr-3 max-md:mr-1 top-20 max-md:top-17 p-3 max-md:p-1 left-[20%] max-lg:left-[27%] max-md:left-[18%] w-7/9 max-lg:max-w-8/9 max-md:w-8/10">
+    return <div className="text-black sticky mr-3 max-md:mr-1 top-20 max-md:top-17 p-3 max-md:p-1 left-[20%] max-lg:left-[27%] max-md:left-[18%] w-7/9 max-lg:max-w-8/9 max-md:w-8/10">
         <div className="flex max-lg:flex-col">
             <div className="card mx-3 max-lg:mx-1 max-md:mx-1 min-w-3/9 mb-5 max-lg:max-w-7/9 max-md:max-w-full max-h-60">
                 <p className="text-gray-500 font-semibold text-sm mb-1">Total Revenue</p>

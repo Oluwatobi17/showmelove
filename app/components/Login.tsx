@@ -63,16 +63,16 @@ export default function LoginForm(){
         <div className="mx-auto my-10 w-3/9 max-md:w-8/9 max-lg:w-5/9">
             <Image alt="" src={BannerImg} fill className="w-full max-md:min-h-full my-18 max-md:my-12 max-h-120 object-cover bg-repeat bg-center -z-10" />
 
-            <h1 className="text-3xl max-md:text-lg font-bold text-center">Welcome Back</h1>
+            <h1 className="text-black text-3xl max-md:text-lg font-bold text-center">Welcome Back</h1>
 
             <form onSubmit={handleLogin}>
-                <input type="text" ref={usernameRef} placeholder="Username" className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]"/>
+                <input type="text" ref={usernameRef} placeholder="Username" className="text-black my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]"/>
             
-                <input type="password" ref={passwordRef} placeholder="Password" className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]"/>
+                <input type="password" ref={passwordRef} placeholder="Password" className="text-black my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]"/>
             
                 <input type="submit" value={IsLoading?"Submitting...":"Login"} disabled={IsLoading} className="my-2 w-full bg-[#fc0140] text-white cursor-pointer py-3 hover:opacity-80 text-sm px-3 rounded-lg"/>
 
-                <p className="text-center">Forgot Password? <a href="/forgot-password" className="text-[#fc0140]">Here</a></p>
+                <p className="text-black text-center">Forgot Password? <a href="/forgot-password" className="text-[#fc0140]">Here</a></p>
             </form>
         </div>
     </>

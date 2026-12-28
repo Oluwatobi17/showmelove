@@ -215,7 +215,7 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
             .join(' ');
     }
 
-    return <div className="tw-modal-scroll-container fixed inset-0 z-10 w-screen overflow-y-auto">
+    return <div className="text-black tw-modal-scroll-container fixed inset-0 z-10 w-screen overflow-y-auto">
         <div onClick={closePaymentPanel} className="relative bg-gray-900 opacity-10 z-11 w-full h-screen top-0 left-0"></div>
         {message.msg!="" && <MessageInfo type={message.type} message={message.msg} onClose={()=>setMessage({type:"",msg:""})} />}
                 

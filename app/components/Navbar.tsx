@@ -27,12 +27,12 @@ export default function Navbar(){
 
         <div>
             {loggedInUser=="" && <>
-                <a href="/login" className="py-2 px-4 max-md:mx-1 max-md:px-3 rounded-full mx-2 text-sm transition duration-200 font-bold hover:bg-slate-100">Log in</a>
+                <a href="/login" className="text-black py-2 px-4 max-md:mx-1 max-md:px-3 rounded-full mx-2 text-sm transition duration-200 font-bold hover:bg-slate-100">Log in</a>
                 <a href="/signup" className="py-2 px-4 max-md:mx-1 max-md:px-3 primary rounded-full mx-2 text-sm transition duration-200 font-bold">Sign up</a>
             </>}
 
             {loggedInUser!="" && <>
-                <a href="/dashboard" className="py-2 px-4 max-md:mx-1 max-md:px-3 rounded-full mx-2 text-sm transition duration-200 font-bold hover:bg-slate-100">Dashboard</a>
+                <a href="/dashboard" className="text-black py-2 px-4 max-md:mx-1 max-md:px-3 rounded-full mx-2 text-sm transition duration-200 font-bold hover:bg-slate-100">Dashboard</a>
                 <a href="/logout" onClick={handleLogout} className="py-2 px-4 max-md:mx-1 max-md:px-3 primary rounded-full mx-2 text-sm transition duration-200 font-bold">Logout</a>
             </>}
         </div>

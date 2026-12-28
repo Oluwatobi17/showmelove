@@ -85,7 +85,7 @@ export default function CryptoWithdraw({avail_balance,onClose, onMessage}:{avail
         }
     }
 
-    return <div className="fixed top-0 left-0 w-full">
+    return <div className="text-black fixed top-0 left-0 w-full">
         {message.msg!="" && <MessageInfo type={message.type} message={message.msg} onClose={()=>setMessage({type:"",msg:""})} />}
                 
         <div onClick={onClose} className="relative bg-gray-900 opacity-10 z-2 w-full h-screen top-0 left-0"></div>

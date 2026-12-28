@@ -28,23 +28,23 @@ export function UserNav({user, supporters}:{
 
     return <nav className="sticky top-0 shadow z-10 bg-[#fef4f8] px-7 max-md:px-5 py-2 flex justify-between items-center">
         <a href={link} className="flex items-center hover:opacity-100">
-            <FaRegCircleUser className="text-4xl max-md:text-2xl mr-2" />
+            <FaRegCircleUser className="text-black text-4xl max-md:text-2xl mr-2" />
 
             <div>
-                <h5 className="font-semibold text-lg max-md:text-sm">{toTitleCase(username)}</h5>    
+                <h5 className="text-black font-semibold text-lg max-md:text-sm">{toTitleCase(username)}</h5>    
                 <p className="text-gray-500 text-sm mt-0">{supporters} supporters</p>
             </div>    
         </a>
 
         {loggedInUser=="" && 
             <div className="flex items-center cursor-pointer">
-                <a href="/login" className="text-semibold text-sm">Login</a>
+                <a href="/login" className="text-black text-semibold text-sm">Login</a>
             </div>
         }
 
         {loggedInUser!="" && 
             <div className="flex items-center cursor-pointer">
-                <a href="/dashboard" className="text-semibold text-sm">Dashboard</a>
+                <a href="/dashboard" className="text-black text-semibold text-sm">Dashboard</a>
             </div>
         }
     </nav>

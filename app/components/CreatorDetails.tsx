@@ -30,7 +30,7 @@ export default function CreatorDetails({user, supporters}:{user: UserType; suppo
             .join(' ');
     }
     
-    return <div className="rounded-xl p-5 mb-5 w-2/5 max-md:w-5/6 max-md:mx-auto bg-gray-100">
+    return <div className="text-black rounded-xl p-5 mb-5 w-2/5 max-md:w-5/6 max-md:mx-auto bg-gray-100">
         <h3 className="font-semibold text-md">About {toTitleCase(user?.username)}</h3>
 
         <p className="mt-5 text-sm pb-10 border-b-1 border-b-gray-300">

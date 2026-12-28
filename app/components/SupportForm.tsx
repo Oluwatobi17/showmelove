@@ -40,7 +40,7 @@ export default function SupportForm({user, showPaymentPanel}:{user: UserType; sh
             .join(' ');
     }
 
-    return <div className="rounded-xl max-h-100 p-6 mb-5 w-2/5 max-md:w-5/6 max-md:mx-auto bg-gray-100">
+    return <div className="text-black rounded-xl max-h-100 p-6 mb-5 w-2/5 max-md:w-5/6 max-md:mx-auto bg-gray-100">
         <h1 className="text-2xl max-md:text-lg font-bold">Support {toTitleCase(user?.username)}</h1>
 
         <form onSubmit={handleSupport}>

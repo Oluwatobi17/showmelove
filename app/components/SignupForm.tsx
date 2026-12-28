@@ -59,21 +59,21 @@ export default function SignupForm(){
     return <>
         {message.msg!="" && <MessageInfo type={message.type} message={message.msg} onClose={()=>setMessage({type:"",msg:""})} />}
 
-        <div className="mx-auto my-10 w-3/9 max-md:w-8/9 max-lg:w-5/9">
+        <div className="mx-auto my-5 w-3/9 max-md:w-8/9 max-lg:w-5/9">
             <Image alt="" src={BannerImg} fill className="w-full max-md:min-h-full my-18 max-md:my-12 max-h-120 object-cover bg-repeat bg-center -z-10" />
 
-            <h1 className="text-3xl max-md:text-lg font-bold text-center">Create an account</h1>
+            <h1 className="text-black text-3xl max-md:text-lg font-bold text-center">Create an account</h1>
 
             <form onSubmit={handleSignUp}>
-                <input type="email" ref={emailRef} placeholder="Email" className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" required/>
+                <input type="email" ref={emailRef} placeholder="Email" className="text-black my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" required/>
                 
-                <input type="text" ref={usernameRef} placeholder="Username" className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" required/>
+                <input type="text" ref={usernameRef} placeholder="Username" className="text-black my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" required/>
 
-                <textarea placeholder="Let people know what you do..." ref={aboutYouRef} className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" rows={4} required/>
+                <textarea placeholder="Let people know what you do..." ref={aboutYouRef} className="text-black my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" rows={4} required/>
 
-                <input type="password" placeholder="Password" ref={passwordRef} className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" required/>
+                <input type="password" placeholder="Password" ref={passwordRef} className="text-black my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" required/>
             
-                <input type="password" placeholder="Confirm Password" ref={confirmPasswordRef} className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" required/>
+                <input type="password" placeholder="Confirm Password" ref={confirmPasswordRef} className="text-black my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]" required/>
             
                 <input type="submit" value={IsLoading?"Submitting":"Sign Up"} disabled={IsLoading} className="my-2 w-full bg-[#fc0140] text-white cursor-pointer py-3 hover:opacity-80 text-sm px-3 rounded-lg" required/>
             </form>

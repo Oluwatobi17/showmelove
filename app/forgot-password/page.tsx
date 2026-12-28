@@ -48,14 +48,14 @@ export default function ForgotPassword(){
         <div className="mx-auto my-10 w-3/9 max-md:w-8/9 max-lg:w-5/9">
             <Image alt="" src={BannerImg} fill className="w-full max-md:min-h-full my-18 max-md:my-12 max-h-120 object-cover bg-repeat bg-center -z-10" />
 
-            <h1 className="text-3xl max-md:text-lg font-bold text-center">Forgot Password</h1>
+            <h1 className="text-black text-3xl max-md:text-lg font-bold text-center">Forgot Password</h1>
 
             <form onSubmit={handlePasswordReset}>
-                <input type="email" ref={emailRef} placeholder="Email" className="my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]"/>
+                <input type="email" ref={emailRef} placeholder="Email" className="text-black my-2 w-full bg-slate-100 py-3 text-sm px-3 rounded-lg outline-[#fc0140]"/>
             
                 <input type="submit" disabled={IsLoading} value={IsLoading?"Resetting Password...":"Reset Password"} className="my-2 w-full bg-[#fc0140] text-white cursor-pointer py-3 hover:opacity-80 text-sm px-3 rounded-lg outline-[#fc0140]"/>
 
-                <p className="text-center">Have an account? <a href="/login" className="text-[#fc0140]">Login</a></p>
+                <p className="text-black text-center">Have an account? <a href="/login" className="text-[#fc0140]">Login</a></p>
             </form>
         </div>
     </>
