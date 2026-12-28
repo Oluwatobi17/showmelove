@@ -1,0 +1,4 @@
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://paystack.co https://paystack.co; frame-src 'self' https://paystack.com https://paystack.com; connect-src 'self' https://paystack.co https://paystack.co; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https:;"
