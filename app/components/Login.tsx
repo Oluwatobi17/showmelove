@@ -9,7 +9,11 @@ import MessageInfo from "./MessageInfo";
 import { useState, useRef, FormEvent } from "react";
 import { ACCESS_TOKEN } from "../constants";
 import { REFRESH_TOKEN } from "../constants";
-import { jwtDecode } from "jwt-decode";
+import { jwtDecode, JwtPayload } from "jwt-decode";
+
+interface CustomJwtPayload extends JwtPayload {
+    user_id: string | number;
+}
 
 export default function LoginForm(){
     const [message, setMessage] = useState({type:"error", msg:""});
@@ -34,8 +38,8 @@ export default function LoginForm(){
             if (res.status===201 || res.status===200) {
                 localStorage.setItem(ACCESS_TOKEN, res.data.access);
                 localStorage.setItem(REFRESH_TOKEN, res.data.refresh);
-                const id = jwtDecode(res.data.access)?.user_id;
-                localStorage.setItem("ID", id);
+                const id = jwtDecode<CustomJwtPayload>(res.data.access)?.user_id;
+                localStorage.setItem("ID", String(id));
 
                 router.push("/dashboard");
             }

@@ -3,8 +3,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ACCESS_TOKEN } from "../constants";
 
 export function UserNav({user, supporters}:{
-    user: ReactNode;
-    supporters: int;
+    user: {username:string};
+    supporters: number | undefined;
 }){
     const [loggedInUser, setLoggedInUser] = useState("");
 

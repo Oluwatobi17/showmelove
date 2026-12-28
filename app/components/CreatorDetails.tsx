@@ -10,9 +10,16 @@ interface SupporterType{
     payment_method: string;
     transaction_type: string;
     make_secret: boolean;
+    message: string;
+    currency: string;
 }
 
-export default function CreatorDetails({user, supporters}:{user: ReactNode; supporters:SupporterType[]}){
+interface UserType{
+    username: string;
+    about_you: string;
+}
+
+export default function CreatorDetails({user, supporters}:{user: UserType; supporters:SupporterType[] | undefined}){
     function toTitleCase(str:string) {
         if(typeof(str)!=='string') return;
         
@@ -30,7 +37,7 @@ export default function CreatorDetails({user, supporters}:{user: ReactNode; supp
             {user?.about_you}    
         </p>
         
-        {supporters?.length>0 && 
+        {supporters && supporters?.length>0 && 
         <div className="mt-2">
             <h2 className="font-semibold text-xl my-3">Recent Supporters</h2>
 

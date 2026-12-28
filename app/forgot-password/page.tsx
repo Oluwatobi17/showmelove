@@ -30,13 +30,12 @@ export default function ForgotPassword(){
 
             const res = await axios.post(`${apiUrl}/api/password-reset/`, data);
 
-            emailRef.current.value = "";
+            if(emailRef?.current) emailRef.current.value = "";
             setMessage({type:"info", msg:"An Email has been sent to you"});
 
             console.log(res);
             setIsLoading(false);
         }catch (error){
-            console.log({...error});
             setMessage({type:"error", msg:"An error has occured. Kindly try again"});
             setIsLoading(false);
         }        

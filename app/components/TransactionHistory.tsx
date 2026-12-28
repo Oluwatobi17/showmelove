@@ -7,6 +7,7 @@ import api from "../api";
 
 export default function TransactionHistory(){
     interface TransactionItem{
+        key: string | number;
         id: string | number;
         date: string;
         status: string;
@@ -52,7 +53,7 @@ export default function TransactionHistory(){
                     </tr>
                 </thead>
                 
-                {transactions?.length>0 &&
+                {transactions && transactions?.length>0 &&
                 <tbody>
                     {transactions?.map((transaction:TransactionItem) => <Transaction key={transaction?.id} data={transaction} />)}
                 </tbody>

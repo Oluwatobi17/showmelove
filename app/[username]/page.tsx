@@ -10,11 +10,42 @@ import Loading from '../components/Loading';
 import axios from 'axios';
 import { apiUrl } from '../api';
 
+interface CreatorSupporterType{
+    id: string;
+    transaction_type: string ;
+    currency: string;
+    make_secret: boolean;
+    amount: number;
+    date: string;
+    status: string;
+    payment_method: string;
+    benefactor: string;
+    message: string;
+}
+
+interface SupporterType{
+    id: string | number;
+    date: string;
+    status: string;
+    amount: number;
+    benefactor: string;
+    payment_method: string;
+    transaction_type: string;
+    make_secret: boolean;
+    message: string;
+    currency: string;
+}
+
+interface CreatorDetailsType{
+    username: string;
+    about_you: string;
+}
+
 export default function Username({params}:{
     params: Promise<{username: string}>;
 }){
-    const [creatorDetails, setCreatorDetails] = useState();
-    const [creatorSupporters, setCreatorSupporters] = useState();
+    const [creatorDetails, setCreatorDetails] = useState<CreatorDetailsType>();
+    const [creatorSupporters, setCreatorSupporters] = useState<SupporterType[]>();
     const [hideThankYou, setHideThankYou] = useState(true);
     const [showPaymentPanel, setShowPaymentPanel] = useState(false);
 

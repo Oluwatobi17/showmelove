@@ -6,24 +6,24 @@ import axios from "axios";
 import MessageInfo from "./MessageInfo";
 import api from "../api";
 
-export default function CryptoWithdraw({avail_balance,onClose, onMessage}:{avail_balance:string;onClose():void, onMessage({error,msg}:{error:string; msg:string}):void}){
+export default function CryptoWithdraw({avail_balance,onClose, onMessage}:{avail_balance:string;onClose():void, onMessage({type,msg}:{type:string; msg:string}):void}){
     const [IsLoading, setIsLoading] = useState(false);
     const [AmountError, setAmountErr] = useState("");
     const [message, setMessage] = useState({type:"error", msg:""});
     const amountRef = useRef<HTMLInputElement>(null);
-    const networkRef = useRef<HTMLInputElement>(null);
+    const networkRef = useRef<HTMLSelectElement>(null);
     const addressRef = useRef<HTMLInputElement>(null);
 
     const handleWithdraw = async (e:FormEvent) =>{
         e.preventDefault();
 
         const data = {
-            amount: amountRef?.current?.value,
+            amount: amountRef?.current?.value || 0,
             currency: networkRef?.current?.value,
             address: addressRef?.current?.value,
         }
 
-        if((+data.amount) > (+avail_balance) || (+data.amount)<=0) return;
+        if((+data?.amount) > (+avail_balance) || (+data?.amount)<=0) return;
 
         setIsLoading(true);
 
@@ -54,9 +54,11 @@ export default function CryptoWithdraw({avail_balance,onClose, onMessage}:{avail
                     if (response.status==200 || response.status==201) {
                         onMessage({type:"info", msg:"Withdraw request placed. You will receive fund shortly"});
                         
-                        amountRef.current.value = "";
-                        networkRef.current.value = "";
-                        addressRef.current.value = "";
+                        if(amountRef.current && networkRef.current && addressRef.current){
+                            amountRef.current.value = "";
+                            networkRef.current.value = "";
+                            addressRef.current.value = "";
+                        }
 
                         onClose();
                     }
@@ -66,8 +68,8 @@ export default function CryptoWithdraw({avail_balance,onClose, onMessage}:{avail
                     setIsLoading(false);
                 }
             }
-        } catch (error: unknown) {
-            if(error?.code=="ERR_BAD_REQUEST"){
+        } catch (error) {
+            if(axios.isAxiosError(error) && error?.code=="ERR_BAD_REQUEST"){
                 setMessage({type:"error", msg:"Invalid wallet or network. Kindly check again"});
             }
 
@@ -76,7 +78,7 @@ export default function CryptoWithdraw({avail_balance,onClose, onMessage}:{avail
     }
 
     const handleBalanceCheck = () =>{
-        if((+amountRef?.current?.value) > (+avail_balance)){
+        if(amountRef?.current && (+amountRef?.current?.value) > (+avail_balance)){
             setAmountErr("Available Balance: "+avail_balance+" USD");
         }else{
             setAmountErr("");

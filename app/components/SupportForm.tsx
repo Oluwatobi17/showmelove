@@ -1,9 +1,14 @@
 import { ReactNode, FormEvent, useRef } from "react"
 
-export default function SupportForm({user, showPaymentPanel}:{user: ReactNode; showPaymentPanel:() => void}){
+interface UserType{
+    username: string;
+    about_you: string;
+}
+
+export default function SupportForm({user, showPaymentPanel}:{user: UserType; showPaymentPanel:() => void}){
     const amountRef = useRef<HTMLInputElement>(null);
     const nameRef = useRef<HTMLInputElement>(null);
-    const messageRef = useRef<HTMLInputElement>(null);
+    const messageRef = useRef<HTMLTextAreaElement>(null);
     const makesecretRef = useRef<HTMLInputElement>(null);
 
     const handleSupport = async (e:FormEvent<HTMLFormElement>) =>{

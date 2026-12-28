@@ -11,10 +11,19 @@ interface MessageType{
     msg: string;
 }
 
-export default function WithdrawForm({data}:ReactNode){
+interface UserType{
+    username: string;
+    about_you: string;
+    total_revenue: string;
+    available_balance: string;
+    total_revenue_ngn: string;
+    available_balance_ngn: string;
+}
+
+export default function WithdrawForm({data}:{data:UserType | undefined}){
     const [IsCryptoWithdrawActive, setIsCryptoWithdrawActive] = useState(false);
     const [message, setMessage] = useState({type:"error", msg:""});
-
+    console.log(data);
     const handleWithdraw = (method:string) =>{
         if(method=="Crypto"){
             setIsCryptoWithdrawActive(true);

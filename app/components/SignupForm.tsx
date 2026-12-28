@@ -15,7 +15,7 @@ export default function SignupForm(){
     const [IsLoading, setIsLoading] = useState(false);
     const emailRef = useRef<HTMLInputElement>(null);
     const usernameRef = useRef<HTMLInputElement>(null);
-    const aboutYouRef = useRef<HTMLInputElement>(null);
+    const aboutYouRef = useRef<HTMLTextAreaElement>(null);
     const passwordRef = useRef<HTMLInputElement>(null);
     const confirmPasswordRef = useRef<HTMLInputElement>(null);
 
@@ -39,15 +39,17 @@ export default function SignupForm(){
             if (res.status === 201) {
                 router.push("/login");
             }
-        } catch (error: unknown) {
-            if (error?.response?.data?.username) {
-                setMessage({type:"error", msg:error?.response?.data?.username});
-            } else if (error?.response?.data?.password) {
-                setMessage({type:"error", msg:error?.response?.data?.password});
-            }else if (error?.response?.data?.email) {
-                setMessage({type:"error", msg:error?.response?.data?.email});
-            }else {
-                setMessage({type:"error", msg:"Error creating your account. Kindly try again"});
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                if (error?.response?.data?.username) {
+                    setMessage({type:"error", msg:error?.response?.data?.username});
+                } else if (error?.response?.data?.password) {
+                    setMessage({type:"error", msg:error?.response?.data?.password});
+                }else if (error?.response?.data?.email) {
+                    setMessage({type:"error", msg:error?.response?.data?.email});
+                }else {
+                    setMessage({type:"error", msg:"Error creating your account. Kindly try again"});
+                }
             }
             // setMessage({type:"error", msg:"Chosen password must match confirm password"});
             setIsLoading(false);

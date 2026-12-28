@@ -1,10 +1,25 @@
-import { type ReactNode, useRef, useState, FormEvent } from "react";
-import { jwtDecode } from "jwt-decode";
+import { useRef, useState, FormEvent } from "react";
+import { jwtDecode, JwtPayload } from "jwt-decode";
 import { ACCESS_TOKEN } from "../constants";
 import MessageInfo from "./MessageInfo";
 import api from "../api";
+import axios from "axios";
 
-export default function ProfileForm({data}:ReactNode){
+interface CreatorType {
+    email: string;
+    username: string;
+    about_you: string;
+    total_revenue: string | number;
+    available_balance: string | number;
+    total_revenue_ngn: string | number;
+    available_balance_ngn: string | number;
+}
+
+interface CustomJwtPayload extends JwtPayload {
+    user_id: string | number;
+}
+
+export default function ProfileForm({data}:{data:CreatorType | undefined}){
     const passwordRef = useRef<HTMLInputElement>(null);
     const newPasswordRef = useRef<HTMLInputElement>(null);
     const confirmPasswordRef = useRef<HTMLInputElement>(null);
@@ -27,7 +42,8 @@ export default function ProfileForm({data}:ReactNode){
         setIsLoading(true);
 
         try {
-            const user_id = jwtDecode(localStorage.getItem(ACCESS_TOKEN))?.user_id;
+            const token = localStorage.getItem(ACCESS_TOKEN) || "";
+            const user_id = jwtDecode<CustomJwtPayload>(token)?.user_id;
 
             const res = await api.put(`/api/changepassword/${user_id}/`, payload);
             if (res.status==200 || res.status==201) {
@@ -36,14 +52,18 @@ export default function ProfileForm({data}:ReactNode){
 
             setIsLoading(false);
 
-            passwordRef.current.value = "";
-            newPasswordRef.current.value = "";
-            confirmPasswordRef.current.value = "";
+            if(passwordRef?.current?.value && newPasswordRef?.current?.value && newPasswordRef?.current?.value && confirmPasswordRef?.current?.value){
+                passwordRef.current.value = "";
+                newPasswordRef.current.value = "";
+                confirmPasswordRef.current.value = "";
+            }
         } catch (error) {
-            let msg = error?.response?.data?.new_password || error?.response?.data?.detail;
-            if(msg==undefined) msg = "Invalid Password";
-            
-            setMessage({type:"error", msg:msg});
+            if(axios.isAxiosError(error)){
+                let msg = error?.response?.data?.new_password || error?.response?.data?.detail;
+                if(msg==undefined) msg = "Invalid Password";
+                
+                setMessage({type:"error", msg:msg});
+            }
 
             setIsLoading(false);
         }

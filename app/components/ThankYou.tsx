@@ -4,11 +4,20 @@ import Image from "next/image";
 import Success2 from '../../public/success2.png';
 import { useState, useEffect } from "react";
 
+interface CreatorDetailsType {
+  creator: string;
+  amount: number;
+  benefactor: string;
+  message: string;
+  make_secret: boolean;
+}
+
 export default function ThankYou({ onClose }: { onClose: () => void }){
-    const [creatorDetails, setCreatorDetails] = useState();
+    const [creatorDetails, setCreatorDetails] = useState<CreatorDetailsType>();
 
     useEffect(()=>{
-        const details = JSON.parse(localStorage.getItem('supportInfo'));
+        const token = localStorage.getItem('supportInfo') || "";
+        const details = JSON.parse(token);
         setCreatorDetails(details);
     }, []);
 
@@ -30,7 +39,7 @@ export default function ThankYou({ onClose }: { onClose: () => void }){
                     <Image className="mx-auto w-20 h-auto" src={Success2} alt="Successful Payment" />
                     
                     <h3 className="text-center my-4">Thank you for supporting <span className="font-bold">
-                        {toTitleCase(creatorDetails?.creator)}
+                        {toTitleCase(creatorDetails?.creator || "")}
                         </span></h3>
 
                     <button className="w-full p-2 my-3 rounded-sm cursor-pointer text-white bg-[#fc0140]" onClick={onClose}>Close</button>

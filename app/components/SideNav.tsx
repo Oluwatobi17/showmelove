@@ -5,11 +5,12 @@ import { BiMoneyWithdraw } from "react-icons/bi";
 import { IoIosLogOut } from "react-icons/io";
 import { VscAccount } from "react-icons/vsc";
 import { useRouter } from "next/navigation";
+import { FormEvent } from "react";
 
 export default function SideNav({page}:{page:string}){
     const router = useRouter();
 
-    const handleLogout = (e: MouseEvent<HTMLButtonElement>) =>{
+    const handleLogout = (e: FormEvent) =>{
         e.preventDefault();
         localStorage.clear();
 

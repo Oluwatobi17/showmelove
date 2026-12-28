@@ -54,7 +54,7 @@ export default function WithdrawHistory(){
                     </tr>
                 </thead>
                  
-                {transactions?.length>0 &&
+                {transactions && transactions?.length>0 &&
                     <tbody>
                         {transactions?.map((transaction:TransactionItem) => <Withdraws key={transaction?.id} data={transaction} />)}
                     </tbody>

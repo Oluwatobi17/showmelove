@@ -8,11 +8,24 @@ import MessageInfo from "@/app/components/MessageInfo"
 import WithdrawHistory from "@/app/components/WithdrawHistory";
 import { useState, useEffect } from "react"
 import { ACCESS_TOKEN } from "@/app/constants";
-import { jwtDecode } from "jwt-decode";
+import { jwtDecode, JwtPayload } from "jwt-decode";
 import api from "@/app/api";
 
+interface CustomJwtPayload extends JwtPayload {
+    user_id: string | number;
+}
+
+interface UserType{
+    username: string;
+    about_you: string;
+    total_revenue: string;
+    available_balance: string;
+    total_revenue_ngn: string;
+    available_balance_ngn: string;
+}
+
 export default function Withdraw(){
-    const [user, setUserData] = useState();
+    const [user, setUserData] = useState<UserType>();
     const [message, setMessage] = useState({type:"error", msg:""});
 
     useEffect(()=>{
@@ -21,7 +34,7 @@ export default function Withdraw(){
 
     const RetriveUserInfo = async () => {
         try {
-            const user_id = jwtDecode(localStorage.getItem(ACCESS_TOKEN)).user_id;
+            const user_id = jwtDecode<CustomJwtPayload>(localStorage.getItem(ACCESS_TOKEN) || "").user_id;
             
             const res = await api.get(`/api/user/${user_id}/`);
             if (res.status==200 || res.status==201) {

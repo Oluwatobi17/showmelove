@@ -5,6 +5,7 @@ import BannerImg from "../../public/login-bg2.jpg";
 import Navbar from "../components/Navbar";
 import { apiUrl } from "../api";
 import MessageInfo from "../components/MessageInfo";
+import Loading from "../components/Loading";
 import { useSearchParams } from "next/navigation";
 import { FormEvent, useState, useRef, Suspense } from "react";
 import axios from "axios";
@@ -50,8 +51,10 @@ function ResetPasswordForm(){
             setMessage({type:"info", msg:"Successfully. Kindly login with your new password"});
             setIsLoading(false);
 
-            newPasswordRef.current.value = "";
-            confirmPasswordRef.current.value = "";
+            if(newPasswordRef?.current && confirmPasswordRef?.current){
+                newPasswordRef.current.value = "";
+                confirmPasswordRef.current.value = "";
+            }
 
             // router.push('/login');
         } catch (error) {
@@ -83,7 +86,7 @@ function ResetPasswordForm(){
 }
 
 export default function ResetPassword (){
-    return <Suspense fallback={null}>
+    return <Suspense fallback={<Loading />}>
         <ResetPasswordForm />
     </Suspense>
 }

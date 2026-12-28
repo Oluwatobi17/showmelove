@@ -15,40 +15,53 @@ interface CurrencyType{
     currency: string;
 }
 
-// interface PayButtonProps {
-//   email: string;
-//   amountInNaira: number;
-// }
+interface CreatorDetailsType {
+  creator: string;
+  amount: number;
+  benefactor: string;
+  message: string;
+  make_secret: boolean;
+}
+
+interface CryptoPaymentDetailsType {
+  pay_address: string;
+  pay_amount: number;
+  price_amount: number;
+  network: string;
+  pay_currency: string;
+  order_description: string;
+  ipn_callback_url: string;
+}
 
 export default function PaymentPanel({ showThankYou, closePaymentPanel }: { showThankYou: () => void; closePaymentPanel:()=>void }){
     const api_key = process.env.NEXT_PUBLIC_NOWPAYMENT_API_KEY;
     const [message, setMessage] = useState({type:"error", msg:""});
     const [paymentSelected, setPaymentSelected] = useState('Card');
-    const [creatorDetails, setCreatorDetails] = useState();
+    const [creatorDetails, setCreatorDetails] = useState<CreatorDetailsType | null>();
     const [cryptoCurrencies, setCryptoCurrencies] = useState([]);
-    const [cryptoPaymentDetails, setCryptoPaymentDetails] = useState();
+    const [cryptoPaymentDetails, setCryptoPaymentDetails] = useState<CryptoPaymentDetailsType>();
     const [IsLoading, setIsLoading] = useState(false);
     const [IsLoadingCurrencies, setIsLoadingCurrencies] = useState(false);
     const [copySwitch, setCopySwitch] = useState(false);
     const [cryptoStage, setCryptoStage] = useState(1);
     const [minCryptoAmount, setMinCryptoAmount] = useState(10.2);
-    const cryptoCurrencyRef = useRef<HTMLInputElement>(null);
+    const cryptoCurrencyRef = useRef<HTMLSelectElement>(null);
     const emailRef = useRef<HTMLInputElement>(null);
 
     const GetMinCryptoCurrency = async () =>{
-        if(cryptoCurrencyRef?.current?.value==false) return;
-
-        try {
-            const res = await axios.get(`https://api.nowpayments.io/v1/min-amount?currency_from=${cryptoCurrencyRef?.current.value}&currency_to=usdttrc20&fiat_equivalent=usd&is_fixed_rate=False&is_fee_paid_by_user=True`,{
-                headers: {
-                    "x-api-key": api_key
-                }
-            })
-            
-            if(res?.data?.fiat_equivalent) setMinCryptoAmount((+res?.data?.fiat_equivalent + 0.01).toFixed(2));
-        } catch (error) {
-            console.log(error);
-        } 
+        if(cryptoCurrencyRef?.current?.value){
+            try {
+                const res = await axios.get(`https://api.nowpayments.io/v1/min-amount?currency_from=${cryptoCurrencyRef?.current?.value}&currency_to=usdttrc20&fiat_equivalent=usd&is_fixed_rate=False&is_fee_paid_by_user=True`,{
+                    headers: {
+                        "x-api-key": api_key
+                    }
+                })
+                
+                if(res?.data?.fiat_equivalent) setMinCryptoAmount(+(+res?.data?.fiat_equivalent + 0.01).toFixed(2));
+            } catch (error) {
+                console.log(error);
+            }
+        }
     }
 
     const handlePaymentSelection = async (selected:string) =>{
@@ -76,59 +89,62 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
     }
 
     useEffect(()=>{
-        const details = JSON.parse(localStorage.getItem('supportInfo'));
+        const info = localStorage.getItem('supportInfo') || "";
+        const details = JSON.parse(info);
         setCreatorDetails(details);
     }, []);
 
     const handlePaystackPayment = async () => {
         setIsLoading(true);
 
-        try {
-            const res = await axios.get(`https://api.frankfurter.dev/v2/rate/usd/ngn`)
-            
-            if(res.status==200 || res.status==201){
-                const exchange_rate = res?.data?.rate;
+        if(creatorDetails!=null){
+            try {
+                const res = await axios.get(`https://api.frankfurter.dev/v2/rate/usd/ngn`)
+                
+                if(res.status==200 || res.status==201){
+                    const exchange_rate = res?.data?.rate;
 
-                const PaystackPop = (await import('@paystack/inline-js')).default;
-                const popup = new PaystackPop();
+                    const PaystackPop = (await import('@paystack/inline-js')).default;
+                    const popup = new PaystackPop();
 
-                popup.newTransaction({
-                key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
-                email: emailRef?.current?.value,
-                // currency: 'USD',
-                amount: Math.round((+creatorDetails?.amount) *exchange_rate* 100), // Convert NGN to kobo
-                metadata: {
-                    custom_fields: [{...creatorDetails, 'amount':(+creatorDetails?.amount)*exchange_rate}],
-                },
-                onSuccess: (transaction) => {
-                    // console.log(transaction.reference);
-                    setIsLoading(false);
-                    showThankYou();
+                    popup.newTransaction({
+                    key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY!,
+                    email: emailRef?.current?.value || "",
+                    // currency: 'USD',
+                    amount: Math.round((+creatorDetails?.amount) *exchange_rate* 100), // Convert NGN to kobo
+                    metadata: {
+                        custom_fields: [{...creatorDetails, 'amount':(+creatorDetails?.amount)*exchange_rate}],
+                    },
+                    onSuccess: (transaction) => {
+                        // console.log(transaction.reference);
+                        setIsLoading(false);
+                        showThankYou();
 
-                    setTimeout(()=>{
-                        window.location.reload();
-                    }, 3000);
-                },
-                onCancel: () => {
-                    // console.log('Payment popup closed');
-                    setIsLoading(false);
-                },
-                });
+                        setTimeout(()=>{
+                            window.location.reload();
+                        }, 3000);
+                    },
+                    onCancel: () => {
+                        // console.log('Payment popup closed');
+                        setIsLoading(false);
+                    },
+                    });
+                }
+            } catch (error) {
+                setIsLoading(false);
+                // console.log({...error});
+                return;
+                // setShowError(true);
             }
-        } catch (error) {
-            setIsLoading(false);
-            // console.log({...error});
-            return;
-            // setShowError(true);
-        } 
+        }
     };
 
     const handleMakePayment = async () =>{
-        if(paymentSelected=='Crypto'){
+        if(paymentSelected=='Crypto' && creatorDetails){
             const datas = {
                 "price_amount": +creatorDetails?.amount,
                 "price_currency": "usd",
-                "pay_currency": cryptoCurrencyRef?.current.value,
+                "pay_currency": cryptoCurrencyRef?.current?.value,
                 "order_description": JSON.stringify(creatorDetails),
                 "ipn_callback_url": `${apiUrl}/api/support/crypto/`,
                 "is_fee_paid_by_user": true,
@@ -155,15 +171,15 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
                     setIsLoading(false);
                 } catch (error) {
                     setIsLoading(false);
-                    // console.log({...error});
-                    let msg = error?.response?.data?.message;
-                    if(msg=="amountTo is too small"){
-                        GetMinCryptoCurrency();
-                        msg = "Minimum for this currency is $"+ minCryptoAmount;
+                    if (axios.isAxiosError(error)) {
+                        let msg = error?.response?.data?.message;
+                        if(msg=="amountTo is too small"){
+                            GetMinCryptoCurrency();
+                            msg = "Minimum for this currency is $"+ minCryptoAmount;
+                        }
+                        
+                        if(msg!=undefined) setMessage({type:"error", msg:msg});
                     }
-                    
-                    if(msg!=undefined) setMessage({type:"error", msg:msg});
-                    // setShowError(true);
                 } 
             }else{
                 showThankYou();
@@ -205,7 +221,7 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
                     </div>
 
                     <div className="text-center">
-                        <h3 className="text-lg">Support <span className="font-bold">{toTitleCase(creatorDetails?.creator)}</span></h3>
+                        <h3 className="text-lg">Support <span className="font-bold">{toTitleCase(creatorDetails?.creator || "")}</span></h3>
                         <p className="text-sm text-gray-500">You'll be charged ${creatorDetails?.amount}</p>
                     </div>
 
@@ -249,9 +265,9 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
                                     )}
                                 </select>
                                 
-                                {(+creatorDetails?.amount) < minCryptoAmount &&
+                                {creatorDetails && ((+creatorDetails?.amount) < minCryptoAmount &&
                                     <p className="text-red-500 text-xs">Minimum: ${minCryptoAmount}</p>
-                                }
+                                )}
                             </>
                         )}
                         </div>
@@ -262,7 +278,7 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
                             <h5 className="font-semibold text-sm my-2">Address: {cryptoPaymentDetails?.pay_address}
 
                                 {copySwitch==false && <FaRegCopy className="cursor-pointer inline ml-1" onClick={()=> {
-                                    copyToClipboard(cryptoPaymentDetails?.pay_address);
+                                    copyToClipboard(cryptoPaymentDetails?.pay_address || "");
                                     setCopySwitch(true);
                                 }} title='Copy address Link'/>}
 

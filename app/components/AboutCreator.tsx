@@ -1,11 +1,20 @@
-import { type ReactNode, useRef, useState, FormEvent } from "react";
-import { jwtDecode } from "jwt-decode";
+import { useRef, useState, FormEvent } from "react";
+import { jwtDecode, JwtPayload } from "jwt-decode";
 import { ACCESS_TOKEN } from "../constants";
 import MessageInfo from "./MessageInfo";
 import api from "../api";
 
-export default function AboutCreator({data}:ReactNode){
-    const aboutRef = useRef<HTMLInputElement>(null);
+interface CreatorDetailsType{
+    username: string;
+    about_you: string;
+}
+
+interface CustomJwtPayload extends JwtPayload {
+    user_id: string | number;
+}
+
+export default function AboutCreator({data}:{data:CreatorDetailsType | undefined}){
+    const aboutRef = useRef<HTMLTextAreaElement>(null);
     const [message, setMessage] = useState({type:"error", msg:""});
     const [IsLoading, setIsLoading] = useState(false);
 
@@ -19,7 +28,8 @@ export default function AboutCreator({data}:ReactNode){
         setIsLoading(true);
 
         try {
-            const user_id = jwtDecode(localStorage.getItem(ACCESS_TOKEN))?.user_id;
+            const token = localStorage.getItem(ACCESS_TOKEN) || "";
+            const user_id = jwtDecode<CustomJwtPayload>(token)?.user_id;
 
             const res = await api.put(`/api/update-about/${user_id}/`, payload);
             if (res.status==200 || res.status==201) {

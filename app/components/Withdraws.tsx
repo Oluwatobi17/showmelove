@@ -1,7 +1,18 @@
 import { type ReactNode } from "react";
 
-export default function Withdraws({data}:ReactNode){
-    const d = new Date(data?.date || null);
+interface TransactionItem{
+    id: string | number;
+    date: string;
+    status: string;
+    amount: number;
+    transaction_type: string;
+    payment_method: string;
+    receiving_details: string;
+    message: string;
+}
+
+export default function Withdraws({data}:{data:TransactionItem}){
+    const d = new Date(data?.date || "");
     
     let color = "text-green-500";
     let status = "Completed";

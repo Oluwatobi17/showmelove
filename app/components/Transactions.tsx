@@ -1,9 +1,19 @@
 import { PiMoneyWavyDuotone } from "react-icons/pi";
 import { GiMoneyStack } from "react-icons/gi";
-import { type ReactNode } from "react";
 
-export default function Transaction({data}:ReactNode){
-    const d = new Date(data?.date || null);
+interface TransactionItem{
+    id: string | number;
+    key: string | number;
+    date: string;
+    status: string;
+    amount: number;
+    benefactor: string;
+    payment_method: string;
+    currency: string
+}
+
+export default function Transaction({data}:{data:TransactionItem}){
+    const d = new Date(data?.date || new Date);
     
     let color = "text-green-500";
     let status = "Completed";
