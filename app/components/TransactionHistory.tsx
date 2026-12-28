@@ -14,6 +14,7 @@ export default function TransactionHistory(){
         amount: number;
         benefactor: string;
         payment_method: string;
+        currency: string;
     }
 
     const [transactions, setTransactions] = useState<null | TransactionItem[]>(null);

@@ -34,7 +34,7 @@ export default function WithdrawForm({data}:{data:UserType | undefined}){
         {message.msg!="" && <MessageInfo type={message.type} message={message.msg} onClose={()=>setMessage({type:"",msg:""})} />}
                  
         <div>
-            {IsCryptoWithdrawActive && <CryptoWithdraw avail_balance={data?.available_balance} onMessage={(value)=>setMessage(value)} onClose={()=>setIsCryptoWithdrawActive(false)} />}
+            {IsCryptoWithdrawActive && <CryptoWithdraw avail_balance={data?.available_balance || "0"} onMessage={(value)=>setMessage(value)} onClose={()=>setIsCryptoWithdrawActive(false)} />}
 
             <h2 className="text-3xl max-md:text-xl font-bold">Withdraw</h2>
 

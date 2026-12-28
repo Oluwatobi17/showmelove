@@ -113,7 +113,13 @@ export default function PaymentPanel({ showThankYou, closePaymentPanel }: { show
                     // currency: 'USD',
                     amount: Math.round((+creatorDetails?.amount) *exchange_rate* 100), // Convert NGN to kobo
                     metadata: {
-                        custom_fields: [{...creatorDetails, 'amount':(+creatorDetails?.amount)*exchange_rate}],
+                        // custom_fields: [{...creatorDetails, 'amount':(+creatorDetails?.amount)*exchange_rate}],
+                        custom_fields: [{display_name:'amount',variable_name:'amount',value:(+creatorDetails?.amount)*exchange_rate},
+                            {display_name: 'creator',variable_name:'creator',value:creatorDetails?.creator},
+                            {display_name: 'message',variable_name:'message',value:creatorDetails?.message},
+                            {display_name: 'benefactor',variable_name:'benefactor',value:creatorDetails?.benefactor},
+                            {display_name: 'make_secret',variable_name:'make_secret',value:Number(creatorDetails?.make_secret)},
+                        ],
                     },
                     onSuccess: (transaction) => {
                         // console.log(transaction.reference);
